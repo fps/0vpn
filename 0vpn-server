@@ -85,9 +85,8 @@ echo Starting dnsmasq on port "$ZEROVPN_DNS_PORT"...
 touch "$TMPDIR/dnsmasq.conf"
 dnsmasq --expand-hosts --domain-needed --bogus-priv --domain=internal --pid-file="$TMPDIR/dnsmasq.pid" --no-hosts --addn-hosts="$TMPDIR/hosts" -p "$ZEROVPN_DNS_PORT" --conf-file="$TMPDIR"/dnsmasq.conf --log-facility=- --interface="$ZEROVPN_WIREGUARD_DEVICE"
 
-
-echo Listening for dynamic nodes...
+echo Idling...
 while true; do
-  	"$my_path"/0vpn-handle-client-announcements "$ZEROVPN_WIREGUARD_DEVICE" "$ZEROVPN_KEYFILE" "$ZEROVPN_ANNOUNCE_PORT" "$TMPDIR" "$ZEROVPN_TLD"
+  	# "$my_path"/0vpn-handle-client-announcements "$ZEROVPN_WIREGUARD_DEVICE" "$ZEROVPN_KEYFILE" "$ZEROVPN_ANNOUNCE_PORT" "$TMPDIR" "$ZEROVPN_TLD"
 	  sleep 10
 done
